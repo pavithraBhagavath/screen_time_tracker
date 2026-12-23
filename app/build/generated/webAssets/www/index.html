@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6f8" />
+    <title>ScreenTime</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z"/></svg>
+          </div>
+          <span>ScreenTime</span>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary navigation">
+          <button class="nav-item active" data-page="dashboard">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-page="reports">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            <span>Reports</span>
+          </button>
+          <button class="nav-item" data-page="history">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Usage History</span>
+          </button>
+          <button class="nav-item" data-page="limits">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5M8 15h8"/></svg>
+            <span>App Limits</span>
+          </button>
+          <button class="nav-item" data-page="settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6v-2.6h.4A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="permission-dot inactive" id="sidebar-permission-dot"></div>
+          <div>
+            <strong>Usage Access</strong>
+            <span id="sidebar-permission-status">Checking status…</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Personal overview</p>
+            <h1 id="page-title">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="notification-button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+              <span class="notification-badge"></span>
+            </button>
+            <button class="avatar" aria-label="Profile">A</button>
+          </div>
+        </header>
+
+        <div class="usage-notice" id="usage-notice" role="status" hidden>
+          <div>
+            <strong id="usage-notice-title">Usage data unavailable</strong>
+            <span id="usage-notice-text">Open this app on Android and grant Usage Access to read real device usage.</span>
+          </div>
+          <button class="button" id="usage-access-button">Enable Usage Access</button>
+        </div>
+        <div id="page-root"></div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="limit-modal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="limit-modal-title">
+        <div class="modal-header">
+          <h2 id="limit-modal-title">Set app limit</h2>
+          <button class="icon-button close-modal" aria-label="Close">&times;</button>
+        </div>
+        <form id="limit-form">
+          <label>
+            Application
+            <select id="limit-app"></select>
+          </label>
+          <label>
+            Daily limit
+            <div class="limit-input">
+              <input id="limit-hours" type="number" min="0" max="24" value="1" />
+              <span>hours</span>
+              <input id="limit-minutes" type="number" min="0" max="59" value="0" />
+              <span>minutes</span>
+            </div>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="button secondary close-modal">Cancel</button>
+            <button type="submit" class="button primary">Save limit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
